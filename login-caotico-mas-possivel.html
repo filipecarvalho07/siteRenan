@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ULTRA LOGIN 9000 - caótico, mas possível</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100vh;
+    background: repeating-conic-gradient(from 0deg, #ff00ff 0deg 10deg, #00ffff 10deg 20deg);
+    font-family: "Comic Sans MS", cursive;
+  }
+  body.hide-cursor, body.hide-cursor * { cursor: none !important; }
+  #fake-cursor {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    background: red;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: left .25s cubic-bezier(.2,2,.6,1), top .25s cubic-bezier(.2,2,.6,1);
+    display: none;
+  }
+  body.hide-cursor #fake-cursor { display: block; }
+  .siren {
+    position: fixed;
+    top: 0; left: 0; right: 0; height: 8px;
+    background: repeating-linear-gradient(90deg,red 0 20px, yellow 20px 40px);
+    animation: siren-move .4s linear infinite;
+    z-index: 9998;
+  }
+  @keyframes siren-move { from{background-position:0 0;} to{background-position:40px 0;} }
+  #hint-bar {
+    position: fixed; bottom: 8px; left: 8px;
+    font-size: 10px; color: #fff; background: #000;
+    padding: 6px 10px; z-index: 9997; max-width: 260px; line-height:1.4;
+  }
+  #help-panel {
+    position: fixed; inset: 0; background: rgba(0,0,0,.9);
+    color: #0f0; font-family: monospace; font-size: 12px;
+    display: none; z-index: 10001; padding: 30px; overflow: auto;
+    white-space: pre-wrap; line-height: 1.6;
+  }
+  #help-panel.show { display: block; }
+  .card {
+    position: relative;
+    margin: 60px auto;
+    background: #c0c0c0;
+    border: 6px double #000080;
+    padding: 20px 30px;
+    width: 420px;
+    max-width: 92vw;
+    box-shadow: 8px 8px 0 #000;
+    animation: drift 6s ease-in-out infinite;
+  }
+  .card.paused { animation-play-state: paused; }
+  @keyframes drift {
+    0%{transform:translate(0,0) rotate(0deg);}
+    25%{transform:translate(14px,-8px) rotate(1deg);}
+    50%{transform:translate(-10px,6px) rotate(-1.5deg);}
+    75%{transform:translate(8px,10px) rotate(.5deg);}
+    100%{transform:translate(0,0) rotate(0deg);}
+  }
+  h1 { text-align:center; color:#ff0000; font-size:22px; }
+  .zone { margin-top:12px; font-size:11px; color:#000080; font-weight:bold; }
+  input[type=text], input[type=password] {
+    width:100%; padding:8px; border:2px inset #808080; font-size:13px; background:#ffffe0;
+  }
+  #decoy-wrap { position:relative; height:46px; margin-top:6px; }
+  #decoy-wrap button {
+    position:absolute; padding:10px 16px; font-weight:bold; border:3px outset #999; background:#ddd; font-size:11px;
+  }
+  #tiny-real {
+    position:absolute; width:4px; height:4px; padding:0; border:none;
+    background:#c0c0c0; opacity:.03; z-index:5;
+  }
+  .checkbox-row { display:flex; gap:6px; align-items:flex-start; font-size:10px; margin-top:12px; line-height:1.3; }
+  #captcha-box { margin-top:12px; background:#eee; border:2px solid #000; padding:8px; font-size:11px; }
+  #captcha-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:8px; }
+  #captcha-grid div {
+    height:46px; background:#999; display:flex; align-items:center; justify-content:center;
+    font-size:20px; cursor:pointer; border:2px solid transparent; text-align:center; padding:2px;
+  }
+  #captcha-grid div.selected { border-color:red; background:#ffaaaa; }
+  #captcha-grid div.none-tile { font-size:9px; color:#333; }
+  #math-box { margin-top:12px; background:#eee; border:2px solid #000; padding:8px; font-size:11px; }
+  #math-box input { width:50px; display:inline-block; margin-left:6px; }
+  .btn-row { position:relative; margin-top:20px; height:56px; }
+  #submitBtn {
+    position:absolute; left:0; top:0; padding:14px 26px;
+    background:linear-gradient(#00ff00,#009900); border:3px outset #00ff00;
+    font-weight:bold; font-size:14px; cursor:pointer;
+  }
+  #submitBtn:disabled { filter:grayscale(1); cursor:not-allowed; }
+  #msg { margin-top:10px; font-size:11px; color:#800080; min-height:16px; }
+  #success {
+    display:none; text-align:center; padding:20px; font-size:14px; color:#006600; font-weight:bold;
+  }
+</style>
+</head>
+<body class="hide-cursor">
+
+<div class="siren"></div>
+<div id="fake-cursor"></div>
+<div id="hint-bar">
+  Isto é caótico de propósito — mas dá pra logar. Pressione <b>H</b> para o guia de sobrevivência.
+  Pressione <b>C</b> para alternar o cursor real.
+</div>
+<div id="help-panel">GUIA DE SOBREVIVÊNCIA — LOGINZONE 9000
+====================================
+1. O cursor de verdade sempre funciona. Aperte C se quiser vê-lo de novo.
+2. Use TAB para pular entre os campos sem precisar acertar com o mouse.
+3. O campo de senha real é o quadradinho quase invisível ao lado dos botões
+   "CLIQUE AQUI" — chegue nele com TAB a partir do campo de usuário.
+4. Senha: exatamente 6 caracteres, tanto faz quais.
+5. Confirmar senha: precisa ser DIFERENTE da senha (é o contrário do normal, de propósito).
+6. Marque "não sou robô" normalmente (apesar do texto confuso).
+7. Marque "aceito os termos".
+8. No captcha, escolha o quadrado que diz "nenhum é semáforo" — é a resposta certa.
+9. Resolva a conta de matemática (é fixa, sem pegadinha) e clique em Verificar.
+10. Para o botão ENTRAR: ele só foge quando o MOUSE passa por cima. Use TAB até
+    focar nele e aperte ENTER — ele não foge do teclado.
+
+Aperte H de novo para fechar este painel.</div>
+
+<div class="card" id="card">
+  <h1>ULTRA LOGIN 9000</h1>
+
+  <div id="form-area">
+    <div class="zone">Usuário</div>
+    <input type="text" id="user" placeholder="qualquer coisa, menos 'usuario'">
+
+    <div class="zone">Senha (6 caracteres — o campo real é minúsculo)</div>
+    <div id="decoy-wrap">
+      <button type="button" onclick="wrongField()">CLIQUE AQUI</button>
+      <button type="button" onclick="wrongField()" style="left:120px;">NÃO, AQUI</button>
+      <button type="button" onclick="wrongField()" style="left:250px;">TALVEZ AQUI?</button>
+      <input id="tiny-real" type="password" maxlength="6" tabindex="0">
+    </div>
+
+    <div class="zone">Confirme a senha (precisa ser diferente)</div>
+    <input type="text" id="pass2" placeholder="digite algo diferente">
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="robot">
+      <label for="robot">Marque para confirmar que você NÃO NÃO é um robô</label>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="terms">
+      <label for="terms">Li e aceito os termos (confie em mim)</label>
+    </div>
+
+    <div id="captcha-box">
+      Selecione o quadrado correto:
+      <div id="captcha-grid"></div>
+    </div>
+
+    <div id="math-box">
+      Resolva para habilitar o botão: <b>9 − 4 = ?</b>
+      <input type="text" id="mathAnswer">
+      <button type="button" onclick="checkMath()">Verificar</button>
+    </div>
+
+    <div class="btn-row">
+      <button id="submitBtn" onmouseover="runAway()" onclick="trySubmit()" disabled>ENTRAR AGORA →</button>
+    </div>
+
+    <div id="msg"></div>
+  </div>
+
+  <div id="success">🎉 Login realizado com sucesso!<br>Você sobreviveu ao ULTRA LOGIN 9000.</div>
+</div>
+
+<script>
+let cursorVisible = false;
+let mathOk = false;
+let noneSelected = false;
+
+// cursor falso segue o mouse com leve ruído; tecla C alterna
+const fc = document.getElementById('fake-cursor');
+document.addEventListener('mousemove', e => {
+  const nx = (Math.random()-0.5)*30;
+  const ny = (Math.random()-0.5)*30;
+  fc.style.left = (e.clientX+nx)+'px';
+  fc.style.top = (e.clientY+ny)+'px';
+});
+document.addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'c') {
+    document.body.classList.toggle('hide-cursor');
+  }
+  if (e.key.toLowerCase() === 'h') {
+    document.getElementById('help-panel').classList.toggle('show');
+  }
+});
+
+// pausa a animação de deriva do card enquanto o usuário está preenchendo algo
+const card = document.getElementById('card');
+card.addEventListener('focusin', () => card.classList.add('paused'));
+card.addEventListener('focusout', () => card.classList.remove('paused'));
+
+// captcha: uma opção certa escondida entre emojis aleatórios
+const emojis = ['🌵','🍕','🐘','🎈','🧦','🪑','🐟','🍩'];
+const grid = document.getElementById('captcha-grid');
+const tiles = [...emojis, '__NONE__'].sort(() => Math.random()-0.5);
+tiles.forEach(t => {
+  const d = document.createElement('div');
+  if (t === '__NONE__') {
+    d.textContent = 'nenhum é semáforo';
+    d.classList.add('none-tile');
+    d.onclick = () => selectTile(d, true);
+  } else {
+    d.textContent = t;
+    d.onclick = () => selectTile(d, false);
+  }
+  grid.appendChild(d);
+});
+function selectTile(el, isNone){
+  document.querySelectorAll('#captcha-grid div').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  noneSelected = isNone;
+}
+
+// matemática fixa (9 - 4 = 5), sem pegadinha, libera o botão
+function checkMath(){
+  const v = document.getElementById('mathAnswer').value.trim();
+  if (v === '5') {
+    mathOk = true;
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('msg').textContent = 'Certo! O botão ENTRAR foi habilitado.';
+  } else {
+    mathOk = false;
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('msg').textContent = 'Errado, tente de novo.';
+  }
+}
+
+// botões-isca só teleportam a rolagem, o campo real continua alcançável por TAB
+function wrongField(){
+  document.getElementById('msg').textContent =
+    'Esse botão é falso. O campo de senha real fica logo ali do lado — chegue nele com TAB.';
+}
+
+// o botão de entrar só foge do MOUSE (mouseover), não do teclado
+function runAway(){
+  const btn = document.getElementById('submitBtn');
+  if (btn.disabled) return;
+  const row = btn.parentElement.getBoundingClientRect();
+  const maxX = row.width - btn.offsetWidth;
+  const maxY = row.height - btn.offsetHeight;
+  btn.style.left = Math.max(0, Math.random()*maxX) + 'px';
+  btn.style.top = Math.max(0, Math.random()*maxY) + 'px';
+}
+
+function trySubmit(){
+  const user = document.getElementById('user').value.trim();
+  const pass = document.getElementById('tiny-real').value;
+  const pass2 = document.getElementById('pass2').value;
+  const robot = document.getElementById('robot').checked;
+  const terms = document.getElementById('terms').checked;
+  const msg = document.getElementById('msg');
+
+  const problems = [];
+  if (!user || user.toLowerCase().includes('usuario')) problems.push('usuário inválido');
+  if (pass.length !== 6) problems.push('senha precisa ter 6 caracteres');
+  if (!pass2 || pass2 === pass) problems.push('confirmação precisa ser diferente da senha');
+  if (!robot) problems.push('confirme que não é um robô');
+  if (!terms) problems.push('aceite os termos');
+  if (!noneSelected) problems.push('resolva o captcha (escolha "nenhum é semáforo")');
+  if (!mathOk) problems.push('resolva a conta de matemática');
+
+  if (problems.length) {
+    msg.textContent = 'Faltou: ' + problems.join(', ') + '.';
+    return;
+  }
+
+  document.getElementById('form-area').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
